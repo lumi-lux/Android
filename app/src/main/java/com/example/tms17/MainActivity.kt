@@ -1,54 +1,30 @@
 package com.example.tms17
 
-import android.content.Intent
 import android.os.Bundle
-import android.util.Log
-import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
+import androidx.viewpager2.widget.ViewPager2
+import com.example.tms17.R.id.btnAddFragment
+import com.google.android.material.button.MaterialButton
 
 class MainActivity : AppCompatActivity() {
-    private val const = "MyApp"
+
+    private lateinit var viewPager: ViewPager2
+    private lateinit var adapter: ViewPagerAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Log.i(const, "create")
-            setContentView(R.layout.activity_main)
+        setContentView(R.layout.activity_main)
 
-            val button = findViewById<Button>(R.id.myButton)
+        viewPager = findViewById(R.id.viewPager)
+        adapter = ViewPagerAdapter(this)
+        viewPager.adapter = adapter
 
-            button.setOnClickListener {
-                val intent = Intent(this, SecondActivity::class.java)
-                startActivity(intent)
-            }
+        adapter.addFragment(ColorFragment.newInstance())
+
+        val btnAdd: MaterialButton = findViewById(btnAddFragment)
+        btnAdd.setOnClickListener {
+            adapter.addFragment(ColorFragment.newInstance())
+            viewPager.currentItem = adapter.itemCount - 1 // листаем к новому фрагменту
         }
-
-    override fun onResume() {
-        super.onResume()
-        Log.i(const, "resume")
-    }
-
-    override fun onRestart() {
-        super.onRestart()
-        Log.i(const, "restart")
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        Log.i(const, "destroy")
-    }
-
-    override fun onStart() {
-        super.onStart()
-        Log.i(const, "start")
-    }
-
-    override fun onStop() {
-        super.onStop()
-        Log.i(const, "stop")
-    }
-
-    override fun onPause() {
-        super.onPause()
-        Log.i(const, "pause")
     }
 }
