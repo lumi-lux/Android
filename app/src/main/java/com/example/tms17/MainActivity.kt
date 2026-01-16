@@ -9,18 +9,17 @@ import androidx.appcompat.app.AppCompatActivity
 class MainActivity : AppCompatActivity() {
     private val const = "MyApp"
 
+
+    companion object {
+        private const val TAG = "MyApp"
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Log.i(const, "create")
-            setContentView(R.layout.activity_main)
+        Log.i(TAG, "create")
 
-            val button = findViewById<Button>(R.id.myButton)
-
-            button.setOnClickListener {
-                val intent = Intent(this, SecondActivity::class.java)
-                startActivity(intent)
-            }
-        }
+        setContentView(R.layout.activity_main)
+    }
 
     override fun onResume() {
         super.onResume()
